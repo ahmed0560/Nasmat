@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تواصل معنا</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --card: #13131a;
+      --border: rgba(255,255,255,0.07);
+      --accent: #00e5a0;
+      --accent2: #ff4d6d;
+      --text: #f0f0f0;
+      --muted: #888;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 40px 20px 60px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Background glow blobs */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -120px; left: -120px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(0,229,160,0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -80px; right: -80px;
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(255,77,109,0.10) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    /* Avatar */
+    .avatar-wrap {
+      position: relative;
+      width: 90px;
+      height: 90px;
+    }
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 38px;
+      border: 3px solid rgba(255,255,255,0.1);
+      box-shadow: 0 0 30px rgba(0,229,160,0.25);
+      animation: pulse-ring 3s ease-in-out infinite;
+    }
+    @keyframes pulse-ring {
+      0%, 100% { box-shadow: 0 0 20px rgba(0,229,160,0.2); }
+      50% { box-shadow: 0 0 40px rgba(0,229,160,0.45); }
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      animation: fadeDown 0.6s ease both;
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .header h1 {
+      font-size: 1.7rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #fff 40%, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Buttons grid */
+    .buttons {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      padding: 18px 22px;
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      animation: fadeUp 0.5s ease both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255,255,255,0.18);
+    }
+    .btn:hover::before { opacity: 1; }
+    .btn:active { transform: translateY(0); }
+
+    /* Individual button colors */
+    .btn-whatsapp { animation-delay: 0.1s; }
+    .btn-whatsapp::before { background: linear-gradient(135deg, rgba(37,211,102,0.08), transparent); }
+    .btn-whatsapp:hover { box-shadow: 0 6px 30px rgba(37,211,102,0.18); border-color: rgba(37,211,102,0.35); }
+    .btn-whatsapp .icon-wrap { background: rgba(37,211,102,0.15); color: #25d366; }
+
+    .btn-website { animation-delay: 0.2s; }
+    .btn-website::before { background: linear-gradient(135deg, rgba(100,149,237,0.08), transparent); }
+    .btn-website:hover { box-shadow: 0 6px 30px rgba(100,149,237,0.2); border-color: rgba(100,149,237,0.35); }
+    .btn-website .icon-wrap { background: rgba(100,149,237,0.15); color: #6495ed; }
+
+    .btn-quote { animation-delay: 0.4s; }
+    .btn-quote::before { background: linear-gradient(135deg, rgba(0,229,160,0.08), transparent); }
+    .btn-quote:hover { box-shadow: 0 6px 30px rgba(0,229,160,0.2); border-color: rgba(0,229,160,0.35); }
+    .btn-quote .icon-wrap { background: rgba(0,229,160,0.15); color: var(--accent); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .icon-wrap {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .btn-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .btn-text strong {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .btn-text span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .arrow {
+      margin-right: auto;
+      margin-left: 0;
+      color: var(--muted);
+      font-size: 18px;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+    .btn:hover .arrow {
+      transform: translateX(-4px);
+      color: var(--text);
+    }
+
+    /* Quote modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: #16161f;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-bottom: none;
+      border-radius: 24px 24px 0 0;
+      padding: 28px 24px 40px;
+      width: 100%;
+      max-width: 460px;
+      transform: translateY(100%);
+      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+    }
+    .modal-overlay.open .modal {
+      transform: translateY(0);
+    }
+
+    .modal-handle {
+      width: 40px;
+      height: 4px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 2px;
+      margin: 0 auto 20px;
+    }
+
+    .modal h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .modal p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+      direction: rtl;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--accent);
+    }
+    .form-group textarea { resize: none; height: 80px; }
+    .form-group select option { background: #1a1a25; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, var(--accent), #00b37d);
+      color: #000;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .submit-btn:hover { opacity: 0.9; transform: scale(0.99); }
+
+    .close-modal {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: rgba(255,255,255,0.08);
+      border: none;
+      color: var(--text);
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Success state */
+    .success-msg {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      padding: 20px 0;
+    }
+    .success-msg .check {
+      width: 64px; height: 64px;
+      background: rgba(0,229,160,0.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+    }
+    .success-msg h3 { font-size: 1.2rem; font-weight: 800; }
+    .success-msg p { font-size: 0.85rem; color: var(--muted); }
+
+    /* Footer */
+    .footer {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.2);
+      margin-top: 10px;
+      animation: fadeUp 0.5s 0.6s ease both;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="avatar-wrap" style="animation: fadeDown 0.5s ease both;">
+    <div class="avatar">🛒</div>
+  </div>
+
+  <div class="header">
+    <h1>النسمات للآلات والمعدات</h1>
+    <p>نوفر أفضل الآلات والمعدات بأسعار تنافسية 🔥</p>
+  </div>
+
+  <div class="buttons">
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/966559424145" target="_blank" class="btn btn-whatsapp">
+      <div class="icon-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+      </div>
+      <div class="btn-text">
+        <strong>واتساب مباشر</strong>
+        <span>تكلم معنا الحين</span>
+      </div>
+      <div class="arrow">‹</div>
+    </a>
+
+    <!-- Quote Request -->
+    <button onclick="openModal()" class="btn btn-quote">
+      <div class="icon-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/>
+        </svg>
+      </div>
+      <div class="btn-text">
+        <strong>طلب عرض سعر</strong>
+        <span>احصل على أفضل سعر لك</span>
+      </div>
+      <div class="arrow">‹</div>
+    </button>
+
+  </div>
+
+  <div class="footer">© 2025 · النسمات للآلات والمعدات</div>
+</div>
+
+
+<!-- Quote Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="quoteModal">
+    <div class="modal-handle"></div>
+    <button class="close-modal" onclick="closeModal()">✕</button>
+
+    <div id="formContent">
+      <h2>🏷️ طلب عرض سعر</h2>
+      <p>املأ البيانات وبنتواصل معك في أقرب وقت</p>
+
+      <div class="form-group">
+        <label>الاسم الكريم *</label>
+        <input type="text" id="nameInput" placeholder="مثال: محمد العتيبي" />
+      </div>
+
+      <div class="form-group">
+        <label>رقم الجوال *</label>
+        <input type="tel" id="phoneInput" placeholder="05XXXXXXXX" />
+      </div>
+
+      <div class="form-group">
+        <label>المنتج أو الخدمة المطلوبة *</label>
+        <textarea id="detailsInput" placeholder="اوصف المنتج أو الخدمة اللي تبيها بالتفصيل..." style="height:100px"></textarea>
+      </div>
+
+      <button class="submit-btn" onclick="submitForm()">إرسال الطلب ✉️</button>
+    </div>
+
+    <div class="success-msg" id="successMsg">
+      <div class="check">✅</div>
+      <h3>تم إرسال طلبك!</h3>
+      <p>شكراً لك، سنتواصل معك خلال 24 ساعة على الرقم المُدخل</p>
+      <button class="submit-btn" onclick="closeModal()" style="margin-top:8px">إغلاق</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function openModal() {
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+    // reset after close animation
+    setTimeout(() => {
+      document.getElementById('formContent').style.display = 'block';
+      document.getElementById('successMsg').style.display = 'none';
+      document.getElementById('nameInput').value = '';
+      document.getElementById('phoneInput').value = '';
+      document.getElementById('detailsInput').value = '';
+    }, 350);
+  }
+
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  function submitForm() {
+    const name = document.getElementById('nameInput').value.trim();
+    const phone = document.getElementById('phoneInput').value.trim();
+    if (!name || !phone) {
+      alert('يرجى تعبئة الاسم ورقم الجوال');
+      return;
+    }
+
+    const details = document.getElementById('detailsInput').value;
+    const msg = `طلب عرض سعر جديد 📋%0aالاسم: ${name}%0aالجوال: ${phone}${details ? '%0aالمنتج / التفاصيل: ' + details : ''}`;
+    window.open(`https://wa.me/966559424145?text=${msg}`, '_blank');
+
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'flex';
+  }
+</script>
+
+</body>
+</html>
